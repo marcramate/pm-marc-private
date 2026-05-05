@@ -1,0 +1,2457 @@
+<!doctype html>
+<html lang="th">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <title>Pm Marc</title>
+        <style>
+            :root {
+                --bg: #0d0f14;
+                --bg2: #141720;
+                --bg3: #1c2030;
+                --bg4: #242840;
+                --border: rgba(255, 255, 255, 0.07);
+                --border2: rgba(255, 255, 255, 0.13);
+                --text: #e8ecf5;
+                --text2: #8891aa;
+                --text3: #5a6278;
+                --accent: #4f9cf9;
+                --accent2: #3b7dd8;
+                --green: #3dd68c;
+                --green-bg: rgba(61, 214, 140, 0.1);
+                --red: #f7594d;
+                --red-bg: rgba(247, 89, 77, 0.1);
+                --amber: #f4a030;
+                --amber-bg: rgba(244, 160, 48, 0.1);
+                --purple: #a78bfa;
+                --purple-bg: rgba(167, 139, 250, 0.1);
+                --cyan: #22d3ee;
+                --cyan-bg: rgba(34, 211, 238, 0.1);
+                --radius: 10px;
+                --radius-sm: 6px;
+                --font: "IBM Plex Sans Thai", sans-serif;
+                --mono: "IBM Plex Mono", monospace;
+            }
+            [data-theme="light"] {
+                --bg: #f0f2f8;
+                --bg2: #fff;
+                --bg3: #e8eaf2;
+                --bg4: #dde0f0;
+                --border: rgba(0, 0, 0, 0.08);
+                --border2: rgba(0, 0, 0, 0.14);
+                --text: #1a1d2e;
+                --text2: #4a5068;
+                --text3: #9098b4;
+                --accent: #2563eb;
+                --accent2: #1d4ed8;
+                --green: #16a34a;
+                --green-bg: rgba(22, 163, 74, 0.1);
+                --red: #dc2626;
+                --red-bg: rgba(220, 38, 38, 0.1);
+                --amber: #d97706;
+                --amber-bg: rgba(217, 119, 6, 0.1);
+                --purple: #7c3aed;
+                --purple-bg: rgba(124, 58, 237, 0.1);
+                --cyan: #0891b2;
+                --cyan-bg: rgba(8, 145, 178, 0.1);
+            }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html {
+                font-size: 15px;
+            }
+            body {
+                font-family: var(--font);
+                background: var(--bg);
+                color: var(--text);
+                min-height: 100vh;
+                transition:
+                    background 0.3s,
+                    color 0.3s;
+            }
+            .app {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 0 16px 60px;
+            }
+            header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 22px 0 20px;
+                border-bottom: 1px solid var(--border);
+                margin-bottom: 24px;
+            }
+            .logo {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: var(--radius-sm);
+                background: var(--accent);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
+            }
+            .logo-text {
+                font-size: 17px;
+                font-weight: 600;
+            }
+            .logo-sub {
+                font-size: 12px;
+                color: var(--text3);
+                margin-top: 1px;
+            }
+            .theme-btn {
+                width: 36px;
+                height: 36px;
+                border-radius: var(--radius-sm);
+                border: 1px solid var(--border2);
+                background: var(--bg3);
+                cursor: pointer;
+                font-size: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .theme-btn:hover {
+                background: var(--bg4);
+            }
+            .top-tabs {
+                display: flex;
+                gap: 4px;
+                margin-bottom: 24px;
+                border-bottom: 1px solid var(--border);
+            }
+            .top-tab {
+                padding: 10px 20px;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                border: none;
+                background: none;
+                color: var(--text2);
+                font-family: var(--font);
+                border-bottom: 2px solid transparent;
+                margin-bottom: -1px;
+                transition: all 0.15s;
+            }
+            .top-tab:hover {
+                color: var(--text);
+            }
+            .top-tab.active {
+                color: var(--accent);
+                border-bottom-color: var(--accent);
+            }
+            .top-page {
+                display: none;
+            }
+            .top-page.active {
+                display: block;
+            }
+            .main-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            @media (max-width: 700px) {
+                .main-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+            .card {
+                background: var(--bg2);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                overflow: hidden;
+            }
+            .card-head {
+                padding: 14px 18px 12px;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .card-title {
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--text2);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .card-body {
+                padding: 16px 18px;
+            }
+            .field-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 10px;
+            }
+            .field-label {
+                font-size: 13px;
+                color: var(--text2);
+                white-space: nowrap;
+                min-width: 44px;
+            }
+            .combo-wrap {
+                position: relative;
+                flex: 1;
+            }
+            .combo-input {
+                width: 100%;
+                padding: 7px 12px;
+                font-size: 13px;
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius-sm);
+                color: var(--text);
+                outline: none;
+                font-family: var(--font);
+            }
+            .combo-input:focus {
+                border-color: var(--accent);
+            }
+            .combo-input::placeholder {
+                color: var(--text3);
+            }
+            .combo-dropdown {
+                position: absolute;
+                top: calc(100% + 4px);
+                left: 0;
+                right: 0;
+                background: var(--bg4);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius-sm);
+                z-index: 50;
+                max-height: 180px;
+                overflow-y: auto;
+                display: none;
+            }
+            .combo-dropdown.open {
+                display: block;
+            }
+            .combo-opt {
+                padding: 8px 12px;
+                font-size: 13px;
+                cursor: pointer;
+                transition: background 0.15s;
+            }
+            .combo-opt:hover,
+            .combo-opt.focused {
+                background: var(--accent);
+                color: #fff;
+            }
+            .round-btns {
+                display: flex;
+                gap: 6px;
+            }
+            .round-btn {
+                padding: 6px 14px;
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                border-radius: var(--radius-sm);
+                border: 1px solid var(--border2);
+                background: var(--bg3);
+                color: var(--text2);
+                font-family: var(--font);
+                transition: all 0.15s;
+            }
+            .round-btn:hover {
+                background: var(--bg4);
+            }
+            .round-btn.active {
+                background: var(--accent);
+                color: #fff;
+                border-color: var(--accent2);
+            }
+            .inp-wrap {
+                position: relative;
+            }
+            textarea {
+                width: 100%;
+                min-height: 170px;
+                padding: 12px 14px;
+                font-family: var(--mono);
+                font-size: 13px;
+                line-height: 1.7;
+                background: var(--bg3);
+                color: var(--text);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius-sm);
+                resize: vertical;
+                outline: none;
+                transition: border-color 0.2s;
+            }
+            textarea:focus {
+                border-color: var(--accent);
+            }
+            textarea::placeholder {
+                color: var(--text3);
+            }
+            .char-count {
+                position: absolute;
+                bottom: 8px;
+                right: 10px;
+                font-size: 11px;
+                color: var(--text3);
+                pointer-events: none;
+            }
+            .btn-row {
+                display: flex;
+                gap: 8px;
+                margin-top: 12px;
+                flex-wrap: wrap;
+            }
+            .btn {
+                padding: 8px 16px;
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                border-radius: var(--radius-sm);
+                border: 1px solid var(--border2);
+                background: var(--bg3);
+                color: var(--text);
+                font-family: var(--font);
+                transition: all 0.15s;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .btn:hover {
+                background: var(--bg4);
+            }
+            .btn-primary {
+                background: var(--accent);
+                color: #fff;
+                border-color: var(--accent2);
+            }
+            .btn-primary:hover {
+                background: var(--accent2);
+            }
+            .btn-danger {
+                color: var(--red);
+                border-color: rgba(247, 89, 77, 0.3);
+            }
+            .btn-danger:hover {
+                background: var(--red-bg);
+            }
+            .btn-sm {
+                padding: 4px 10px;
+                font-size: 12px;
+            }
+            .btn-green {
+                color: var(--green);
+                border-color: rgba(61, 214, 140, 0.3);
+            }
+            .btn-green:hover {
+                background: var(--green-bg);
+            }
+            .btn-cyan {
+                color: var(--cyan);
+                border-color: rgba(34, 211, 238, 0.3);
+            }
+            .btn-cyan:hover {
+                background: var(--cyan-bg);
+            }
+            .sync-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 4px 10px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 500;
+                background: var(--green-bg);
+                color: var(--green);
+                border: 1px solid rgba(61, 214, 140, 0.3);
+                animation: pulse 0.4s ease;
+            }
+            .sync-badge.added {
+                background: var(--cyan-bg);
+                color: var(--cyan);
+                border-color: rgba(34, 211, 238, 0.3);
+            }
+            @keyframes pulse {
+                0% {
+                    opacity: 0;
+                    transform: scale(0.9);
+                }
+                100% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+            .stats-row {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+            @media (max-width: 680px) {
+                .stats-row {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+            .stat {
+                background: var(--bg2);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                padding: 12px 14px;
+            }
+            .stat-label {
+                font-size: 11px;
+                color: var(--text3);
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                margin-bottom: 4px;
+            }
+            .stat-val {
+                font-size: 24px;
+                font-weight: 600;
+                color: var(--text);
+                font-family: var(--mono);
+            }
+            .stat-val.green {
+                color: var(--green);
+            }
+            .stat-val.amber {
+                color: var(--amber);
+            }
+            .stat-val.red {
+                color: var(--red);
+            }
+            .result-list {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+            .row-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 9px 12px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                background: var(--bg3);
+                animation: fadeIn 0.2s ease;
+            }
+            .row-item:hover {
+                border-color: var(--border2);
+            }
+            .row-item.dup {
+                border-color: rgba(244, 160, 48, 0.4);
+                background: rgba(244, 160, 48, 0.05);
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(4px);
+                }
+                to {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+            .row-idx {
+                font-size: 11px;
+                color: var(--text3);
+                font-family: var(--mono);
+                min-width: 22px;
+            }
+            .badge-nums {
+                display: flex;
+                gap: 4px;
+                flex-wrap: wrap;
+                flex: 1;
+            }
+            .num-badge {
+                padding: 2px 7px;
+                font-size: 12px;
+                border-radius: 4px;
+                background: var(--bg4);
+                color: var(--text);
+                font-family: var(--mono);
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.15s;
+            }
+            .num-badge:hover {
+                background: var(--accent);
+                color: #fff;
+            }
+            .num-badge.dup-num {
+                background: var(--amber-bg);
+                color: var(--amber);
+            }
+            .num-badge.highlight {
+                background: var(--cyan);
+                color: #000;
+                font-weight: 700;
+            }
+            .row-name {
+                font-size: 11px;
+                color: var(--text3);
+                max-width: 80px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .count-badge {
+                padding: 2px 7px;
+                font-size: 11px;
+                border-radius: 4px;
+                background: var(--purple-bg);
+                color: var(--purple);
+                font-family: var(--mono);
+                font-weight: 500;
+                white-space: nowrap;
+            }
+            .amt-badge {
+                padding: 3px 10px;
+                border-radius: var(--radius-sm);
+                background: var(--green-bg);
+                color: var(--green);
+                font-family: var(--mono);
+                font-size: 13px;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+            .del-btn {
+                width: 22px;
+                height: 22px;
+                border-radius: 4px;
+                border: none;
+                background: transparent;
+                cursor: pointer;
+                color: var(--text3);
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.15s;
+                flex-shrink: 0;
+            }
+            .del-btn:hover {
+                background: var(--red-bg);
+                color: var(--red);
+            }
+            .dup-warn {
+                font-size: 11px;
+                color: var(--amber);
+                display: flex;
+                align-items: center;
+                gap: 3px;
+                white-space: nowrap;
+            }
+            .group-section {
+                margin-bottom: 20px;
+            }
+            .group-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 8px 12px;
+                border-radius: var(--radius-sm);
+                background: var(--bg4);
+                margin-bottom: 8px;
+            }
+            .group-name {
+                font-weight: 500;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .group-badge {
+                font-size: 11px;
+                padding: 2px 8px;
+                border-radius: 4px;
+                background: var(--purple-bg);
+                color: var(--purple);
+                font-family: var(--mono);
+            }
+            .group-total {
+                font-family: var(--mono);
+                font-size: 13px;
+                color: var(--green);
+                font-weight: 500;
+            }
+            .inner-tabs {
+                display: flex;
+                gap: 4px;
+                margin-bottom: 16px;
+            }
+            .tab {
+                padding: 7px 14px;
+                font-size: 13px;
+                cursor: pointer;
+                border-radius: var(--radius-sm);
+                border: 1px solid transparent;
+                color: var(--text2);
+                transition: all 0.15s;
+                font-family: var(--font);
+                background: none;
+            }
+            .tab.active {
+                background: var(--bg4);
+                border-color: var(--border2);
+                color: var(--text);
+                font-weight: 500;
+            }
+            .tab:hover:not(.active) {
+                color: var(--text);
+            }
+            .empty {
+                text-align: center;
+                padding: 40px 20px;
+                color: var(--text3);
+                font-size: 14px;
+            }
+            .empty .icon {
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+            .search-row {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+            .search-input {
+                flex: 1;
+                padding: 7px 12px;
+                font-size: 13px;
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius-sm);
+                color: var(--text);
+                outline: none;
+                font-family: var(--font);
+            }
+            .search-input:focus {
+                border-color: var(--accent);
+            }
+            .filter-row {
+                display: flex;
+                gap: 6px;
+                margin-bottom: 12px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .chip {
+                padding: 4px 10px;
+                font-size: 12px;
+                border-radius: 20px;
+                border: 1px solid var(--border2);
+                background: var(--bg3);
+                color: var(--text2);
+                cursor: pointer;
+                font-family: var(--font);
+                transition: all 0.15s;
+            }
+            .chip.active {
+                background: var(--accent);
+                color: #fff;
+                border-color: var(--accent2);
+            }
+            .chip-label {
+                font-size: 11px;
+                color: var(--text3);
+                margin-right: 2px;
+            }
+            .heatmap-grid {
+                display: grid;
+                grid-template-columns: repeat(10, 1fr);
+                gap: 4px;
+                margin-top: 12px;
+            }
+            .hm-cell {
+                aspect-ratio: 1;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 10px;
+                font-family: var(--mono);
+                font-weight: 500;
+                cursor: pointer;
+                transition: transform 0.15s;
+            }
+            .hm-cell:hover {
+                transform: scale(1.15);
+                z-index: 2;
+            }
+            .hm-0 {
+                background: var(--bg4);
+                color: var(--text3);
+            }
+            .hm-1 {
+                background: rgba(79, 156, 249, 0.2);
+                color: var(--accent);
+            }
+            .hm-2 {
+                background: rgba(79, 156, 249, 0.4);
+                color: var(--accent);
+            }
+            .hm-3 {
+                background: rgba(79, 156, 249, 0.6);
+                color: #fff;
+            }
+            .hm-4 {
+                background: rgba(79, 156, 249, 0.8);
+                color: #fff;
+            }
+            .hm-5 {
+                background: var(--accent);
+                color: #fff;
+            }
+            .hm-label {
+                font-size: 11px;
+                color: var(--text3);
+                margin-top: 12px;
+                text-align: center;
+            }
+            .hist-item {
+                padding: 10px 14px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                margin-bottom: 6px;
+                cursor: pointer;
+                transition: border-color 0.15s;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .hist-item:hover {
+                border-color: var(--border2);
+            }
+            .hist-time {
+                font-size: 11px;
+                color: var(--text3);
+                margin-top: 2px;
+            }
+            .hist-meta {
+                font-size: 13px;
+                color: var(--text);
+            }
+            .hist-name {
+                font-size: 12px;
+                color: var(--purple);
+                font-weight: 500;
+                margin-bottom: 2px;
+            }
+            .modal-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 100;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            }
+            .modal {
+                background: var(--bg2);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius);
+                width: 100%;
+                max-width: 480px;
+                max-height: 80vh;
+                overflow: auto;
+            }
+            .modal-head {
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .modal-title {
+                font-weight: 600;
+                font-size: 15px;
+            }
+            .modal-body {
+                padding: 20px;
+            }
+            .modal-close {
+                background: none;
+                border: none;
+                color: var(--text3);
+                font-size: 18px;
+                cursor: pointer;
+                width: 28px;
+                height: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 4px;
+            }
+            .modal-close:hover {
+                background: var(--bg4);
+                color: var(--text);
+            }
+            .merge-textarea {
+                width: 100%;
+                min-height: 100px;
+                padding: 10px 12px;
+                font-family: var(--mono);
+                font-size: 12px;
+                line-height: 1.6;
+                background: var(--bg3);
+                color: var(--text);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius-sm);
+                resize: vertical;
+                outline: none;
+            }
+            .merge-textarea:focus {
+                border-color: var(--accent);
+            }
+            .freq-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+            }
+            .freq-table th {
+                text-align: left;
+                padding: 6px 10px;
+                font-size: 11px;
+                color: var(--text3);
+                font-weight: 500;
+                border-bottom: 1px solid var(--border);
+                text-transform: uppercase;
+            }
+            .freq-table td {
+                padding: 7px 10px;
+                border-bottom: 1px solid var(--border);
+            }
+            .freq-bar {
+                height: 6px;
+                border-radius: 3px;
+                background: var(--accent);
+                min-width: 4px;
+            }
+            .freq-num {
+                font-family: var(--mono);
+                font-weight: 500;
+            }
+            .freq-count {
+                font-family: var(--mono);
+                color: var(--text2);
+            }
+            /* RUNNER */
+            .runner-page-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .runner-page-title {
+                font-size: 18px;
+                font-weight: 600;
+            }
+            .runner-wrap {
+                overflow-x: auto;
+                border-radius: var(--radius);
+                border: 1px solid var(--border);
+            }
+            table.rt {
+                width: 100%;
+                border-collapse: collapse;
+                min-width: 900px;
+            }
+            table.rt thead tr {
+                background: var(--bg4);
+            }
+            table.rt th {
+                padding: 10px 12px;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--text2);
+                text-align: left;
+                border-bottom: 1px solid var(--border2);
+                white-space: nowrap;
+            }
+            table.rt th.center,
+            table.rt td.center {
+                text-align: center;
+            }
+            table.rt tbody tr {
+                background: var(--bg2);
+                transition: background 0.15s;
+            }
+            table.rt tbody tr:hover {
+                background: var(--bg3);
+            }
+            table.rt tbody tr:not(:last-child) td {
+                border-bottom: 1px solid var(--border);
+            }
+            table.rt td {
+                padding: 8px 10px;
+                font-size: 13px;
+                vertical-align: middle;
+            }
+            .rt-name {
+                font-weight: 500;
+                white-space: nowrap;
+            }
+            .rt-idx {
+                font-size: 11px;
+                color: var(--text3);
+                font-family: var(--mono);
+            }
+            .rt-num-input {
+                width: 72px;
+                padding: 5px 8px;
+                font-family: var(--mono);
+                font-size: 13px;
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius-sm);
+                color: var(--text);
+                outline: none;
+                text-align: right;
+                transition:
+                    border-color 0.2s,
+                    background 0.2s;
+            }
+            .rt-num-input:focus {
+                border-color: var(--accent);
+            }
+            .rt-num-input.synced {
+                border-color: var(--green);
+                background: rgba(61, 214, 140, 0.1);
+                animation: flashGreen 0.6s ease;
+            }
+            @keyframes flashGreen {
+                0% {
+                    background: rgba(61, 214, 140, 0.35);
+                }
+                100% {
+                    background: rgba(61, 214, 140, 0.07);
+                }
+            }
+            /* PCT SELECT */
+            .rt-pct-select {
+                padding: 5px 8px;
+                font-family: var(--mono);
+                font-size: 13px;
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius-sm);
+                color: var(--amber);
+                outline: none;
+                cursor: pointer;
+                min-width: 72px;
+                transition: border-color 0.2s;
+            }
+            .rt-pct-select:focus {
+                border-color: var(--amber);
+            }
+            .rt-pct-select option {
+                background: var(--bg4);
+                color: var(--text);
+            }
+            .rt-calc {
+                font-family: var(--mono);
+                font-size: 13px;
+                white-space: nowrap;
+            }
+            .rt-sum {
+                color: var(--cyan);
+                font-weight: 600;
+            }
+            .rt-formula {
+                color: var(--green);
+                font-weight: 500;
+            }
+            .rt-mround {
+                color: var(--purple);
+                font-weight: 500;
+            }
+            /* CONVERT CELL */
+            .convert-cell {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .rt-convert {
+                color: var(--amber);
+                font-size: 12px;
+                font-weight: 500;
+                word-break: break-all;
+                flex: 1;
+            }
+            .copy-row-btn {
+                flex-shrink: 0;
+                padding: 3px 8px;
+                font-size: 11px;
+                font-weight: 500;
+                cursor: pointer;
+                border-radius: 4px;
+                border: 1px solid rgba(244, 160, 48, 0.35);
+                background: transparent;
+                color: var(--amber);
+                font-family: var(--font);
+                transition: all 0.15s;
+                white-space: nowrap;
+            }
+            .copy-row-btn:hover {
+                background: var(--amber-bg);
+            }
+            .copy-row-btn.copied {
+                background: var(--green-bg);
+                color: var(--green);
+                border-color: rgba(61, 214, 140, 0.35);
+            }
+            .rt-del-btn {
+                width: 24px;
+                height: 24px;
+                border-radius: 4px;
+                border: none;
+                background: transparent;
+                cursor: pointer;
+                color: var(--text3);
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.15s;
+            }
+            .rt-del-btn:hover {
+                background: var(--red-bg);
+                color: var(--red);
+            }
+            .rt-add-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 14px;
+                background: var(--bg3);
+                border-top: 1px solid var(--border);
+            }
+            .rt-add-input {
+                flex: 1;
+                padding: 7px 12px;
+                font-size: 13px;
+                background: var(--bg2);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius-sm);
+                color: var(--text);
+                outline: none;
+                font-family: var(--font);
+            }
+            .rt-add-input:focus {
+                border-color: var(--accent);
+            }
+            .rt-add-input::placeholder {
+                color: var(--text3);
+            }
+            .rt-summary-bar {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                margin-bottom: 18px;
+            }
+            .rt-scard {
+                background: var(--bg2);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                padding: 12px 14px;
+            }
+            .rt-scard-label {
+                font-size: 11px;
+                color: var(--text3);
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                margin-bottom: 4px;
+            }
+            .rt-scard-val {
+                font-size: 20px;
+                font-weight: 600;
+                font-family: var(--mono);
+            }
+            .runner-copy-btn {
+                padding: 4px 10px;
+                font-size: 12px;
+                cursor: pointer;
+                border-radius: var(--radius-sm);
+                border: 1px solid var(--border2);
+                background: var(--bg3);
+                color: var(--green);
+                font-family: var(--font);
+                transition: all 0.15s;
+            }
+            .runner-copy-btn:hover {
+                background: var(--green-bg);
+            }
+            .runner-clear-btn {
+                padding: 4px 10px;
+                font-size: 12px;
+                cursor: pointer;
+                border-radius: var(--radius-sm);
+                border: 1px solid rgba(247, 89, 77, 0.3);
+                background: var(--bg3);
+                color: var(--red);
+                font-family: var(--font);
+                transition: all 0.15s;
+            }
+            .runner-clear-btn:hover {
+                background: var(--red-bg);
+            }
+            .toast {
+                position: fixed;
+                bottom: 24px;
+                right: 24px;
+                background: var(--bg4);
+                border: 1px solid var(--border2);
+                padding: 10px 18px;
+                border-radius: var(--radius);
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--text);
+                transform: translateY(60px);
+                opacity: 0;
+                transition: all 0.25s;
+                z-index: 999;
+                pointer-events: none;
+            }
+            .toast.show {
+                transform: none;
+                opacity: 1;
+            }
+            ::-webkit-scrollbar {
+                width: 6px;
+            }
+            ::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: var(--border2);
+                border-radius: 3px;
+            }
+        </style>
+        <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <div class="app">
+            <header>
+                <div class="logo">
+                    <div class="logo-icon">🎯</div>
+                    <div>
+                        <div class="logo-text">Pm Marc</div>
+                    </div>
+                </div>
+                <button class="theme-btn" id="themeBtn">🌙</button>
+            </header>
+            <div class="top-tabs">
+                <button
+                    class="top-tab active"
+                    onclick="switchTopTab('parser', this)"
+                >
+                    🎯 แปลงข้อมูล
+                </button>
+                <button class="top-tab" onclick="switchTopTab('runner', this)">
+                    🏃 ตารางสายวิ่ง
+                </button>
+            </div>
+
+            <!-- PAGE: PARSER -->
+            <div class="top-page active" id="page-parser">
+                <div class="stats-row">
+                    <div class="stat">
+                        <div class="stat-label">รายการทั้งหมด</div>
+                        <div class="stat-val" id="s-count">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">ยอดรวม (฿)</div>
+                        <div class="stat-val green" id="s-total">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">กลุ่ม/คน</div>
+                        <div class="stat-val amber" id="s-groups">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">เลขซ้ำ (row)</div>
+                        <div class="stat-val red" id="s-dups">—</div>
+                    </div>
+                </div>
+                <div class="main-grid">
+                    <div>
+                        <div class="card">
+                            <div class="card-head">
+                                <span class="card-title">📋 วางข้อมูล</span>
+                                <div style="display: flex; gap: 6px">
+                                    <button
+                                        class="btn btn-sm btn-cyan"
+                                        onclick="openMerge()"
+                                    >
+                                        ⊕ รวมไฟล์
+                                    </button>
+                                    <button
+                                        class="btn btn-sm"
+                                        onclick="loadSample()"
+                                    >
+                                        ตัวอย่าง
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="field-row">
+                                    <span class="field-label">👤 ชื่อ</span>
+                                    <div class="combo-wrap">
+                                        <input
+                                            class="combo-input"
+                                            id="nameInp"
+                                            placeholder="พิมพ์หรือเลือกชื่อสายวิ่ง..."
+                                            autocomplete="off"
+                                            oninput="comboFilter()"
+                                            onfocus="comboOpen()"
+                                            onblur="
+                                                setTimeout(
+                                                    () => comboClose(),
+                                                    150,
+                                                )
+                                            "
+                                            onkeydown="comboKey(event)"
+                                        />
+                                        <div
+                                            class="combo-dropdown"
+                                            id="nameDropdown"
+                                        ></div>
+                                    </div>
+                                </div>
+                                <div class="field-row">
+                                    <span class="field-label">🔄 รอบ</span>
+                                    <div class="round-btns">
+                                        <button
+                                            class="round-btn active"
+                                            data-round="1"
+                                            onclick="selectRound(1, this)"
+                                        >
+                                            รอบ 1
+                                        </button>
+                                        <button
+                                            class="round-btn"
+                                            data-round="2"
+                                            onclick="selectRound(2, this)"
+                                        >
+                                            รอบ 2
+                                        </button>
+                                        <button
+                                            class="round-btn"
+                                            data-round="3"
+                                            onclick="selectRound(3, this)"
+                                        >
+                                            รอบ 3
+                                        </button>
+                                        <button
+                                            class="round-btn"
+                                            data-round="4"
+                                            onclick="selectRound(4, this)"
+                                        >
+                                            รอบ 4
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="inp-wrap">
+                                    <textarea
+                                        id="inp"
+                                        placeholder="วางข้อมูลที่นี่...&#10;• 22-25-28=100&#10;• 7.37.51+500&#10;• 20:13 พี่เคิ่ล 22-25-28=100"
+                                        oninput="updateCharCount()"
+                                    ></textarea>
+                                    <div class="char-count" id="charCount">
+                                        0 บรรทัด
+                                    </div>
+                                </div>
+                                <div class="btn-row">
+                                    <button
+                                        class="btn btn-primary"
+                                        onclick="parse()"
+                                    >
+                                        ▶ แปลงข้อมูล
+                                    </button>
+                                    <button
+                                        class="btn btn-green"
+                                        onclick="copyAll()"
+                                    >
+                                        ⎘ คัดลอก
+                                    </button>
+                                    <button
+                                        class="btn btn-green"
+                                        onclick="downloadTxt()"
+                                    >
+                                        ⬇ Export
+                                    </button>
+                                    <button
+                                        class="btn btn-danger"
+                                        onclick="clearAll()"
+                                    >
+                                        ✕ ล้าง
+                                    </button>
+                                </div>
+                                <div
+                                    id="syncStatus"
+                                    style="margin-top: 10px; min-height: 26px"
+                                ></div>
+                            </div>
+                        </div>
+                        <div class="card" style="margin-top: 16px">
+                            <div class="card-head">
+                                <span class="card-title">🔥 ความถี่เลข</span
+                                ><button
+                                    class="btn btn-sm"
+                                    onclick="openFreqModal()"
+                                >
+                                    ตารางเต็ม
+                                </button>
+                            </div>
+                            <div class="card-body" id="heatmapBody">
+                                <div class="empty" style="padding: 20px">
+                                    <div class="icon" style="font-size: 24px">
+                                        📊
+                                    </div>
+                                    แปลงข้อมูลก่อน
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="margin-top: 16px">
+                            <div class="card-head">
+                                <span class="card-title">🕒 ประวัติ</span
+                                ><button
+                                    class="btn btn-sm btn-danger"
+                                    onclick="clearHistory()"
+                                >
+                                    ล้าง
+                                </button>
+                            </div>
+                            <div class="card-body" id="histBody">
+                                <div class="empty">
+                                    <div class="icon">📂</div>
+                                    ยังไม่มีประวัติ
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card">
+                            <div class="card-head">
+                                <span class="card-title">✅ ผลลัพธ์</span>
+                                <span
+                                    id="dupAlert"
+                                    style="display: none"
+                                    class="dup-warn"
+                                    >⚠ มีเลขซ้ำใน row</span
+                                >
+                            </div>
+                            <div class="card-body">
+                                <div class="inner-tabs">
+                                    <button
+                                        class="tab active"
+                                        onclick="switchTab('list', this)"
+                                    >
+                                        รายการ
+                                    </button>
+                                    <button
+                                        class="tab"
+                                        onclick="switchTab('group', this)"
+                                    >
+                                        แยกกลุ่ม
+                                    </button>
+                                    <button
+                                        class="tab"
+                                        onclick="switchTab('summary', this)"
+                                    >
+                                        สรุป
+                                    </button>
+                                </div>
+                                <div id="filterRow" class="filter-row">
+                                    <span class="chip-label">กรอง:</span>
+                                    <button
+                                        class="chip active"
+                                        onclick="setFilter('all', this)"
+                                    >
+                                        ทั้งหมด
+                                    </button>
+                                    <button
+                                        class="chip"
+                                        onclick="setFilter('dup', this)"
+                                    >
+                                        ⚠ มีซ้ำ
+                                    </button>
+                                    <button
+                                        class="chip"
+                                        onclick="setFilter('high', this)"
+                                    >
+                                        ฿ สูง
+                                    </button>
+                                    <button
+                                        class="chip"
+                                        onclick="setFilter('3up', this)"
+                                    >
+                                        3+ ตัว
+                                    </button>
+                                </div>
+                                <div class="search-row">
+                                    <input
+                                        class="search-input"
+                                        id="searchInp"
+                                        placeholder="🔍 ค้นหาเลข..."
+                                        oninput="renderResults()"
+                                    />
+                                    <button
+                                        class="btn btn-sm"
+                                        onclick="sortBy()"
+                                    >
+                                        ⇅ เรียง
+                                    </button>
+                                </div>
+                                <div id="results">
+                                    <div class="empty">
+                                        <div class="icon">🎲</div>
+                                        วางข้อมูลแล้วกด แปลงข้อมูล
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: RUNNER -->
+            <div class="top-page" id="page-runner">
+                <div class="runner-page-head">
+                    <div>
+                        <div class="runner-page-title">🏃 ตารางสายวิ่ง</div>
+                        <div
+                            style="
+                                font-size: 12px;
+                                color: var(--text3);
+                                margin-top: 2px;
+                            "
+                        >
+                            ช่องสีเขียว = ซิงค์จากแปลงข้อมูล · ยอดใหม่จะ
+                            <b>บวกสะสม</b> กับที่มีอยู่
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                        <button
+                            class="runner-copy-btn"
+                            onclick="copyRunnerTable()"
+                        >
+                            ⎘ คัดลอกตาราง
+                        </button>
+                        <button
+                            class="runner-copy-btn"
+                            onclick="copyConvertColumn()"
+                        >
+                            ⎘ คัดลอก Convert ทั้งหมด
+                        </button>
+                        <button
+                            class="runner-clear-btn"
+                            onclick="clearRunnerData()"
+                        >
+                            ✕ ล้างข้อมูล
+                        </button>
+                    </div>
+                </div>
+                <div class="rt-summary-bar">
+                    <div class="rt-scard">
+                        <div class="rt-scard-label">ยอดรวมทั้งหมด</div>
+                        <div class="rt-scard-val green" id="rt-total">—</div>
+                    </div>
+                    <div class="rt-scard">
+                        <div class="rt-scard-label">หลังลด %</div>
+                        <div class="rt-scard-val amber" id="rt-after">—</div>
+                    </div>
+                    <div class="rt-scard">
+                        <div class="rt-scard-label">จำนวนสายวิ่ง</div>
+                        <div class="rt-scard-val" id="rt-count">—</div>
+                    </div>
+                </div>
+                <div class="runner-wrap">
+                    <table class="rt">
+                        <thead>
+                            <tr>
+                                <th style="width: 32px"></th>
+                                <th>สายวิ่ง</th>
+                                <th class="center">รอบ 1</th>
+                                <th class="center">รอบ 2</th>
+                                <th class="center">รอบ 3</th>
+                                <th class="center">รอบ 4</th>
+                                <th class="center">%</th>
+                                <th class="center">รวม</th>
+                                <th class="center">สูตร</th>
+                                <th class="center">ลด %</th>
+                                <th>Convert</th>
+                                <th style="width: 36px"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="runnerBody"></tbody>
+                    </table>
+                    <div class="rt-add-row">
+                        <input
+                            class="rt-add-input"
+                            id="rtAddName"
+                            placeholder="ชื่อสายวิ่งใหม่..."
+                            onkeydown="if (event.key === 'Enter') addRunner();"
+                        />
+                        <button
+                            class="btn btn-primary btn-sm"
+                            onclick="addRunner()"
+                        >
+                            + เพิ่มสาย
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODALS -->
+            <div
+                id="freqModal"
+                class="modal-overlay"
+                style="display: none"
+                onclick="if (event.target === this) closeFreqModal();"
+            >
+                <div class="modal">
+                    <div class="modal-head">
+                        <span class="modal-title">📊 ตารางความถี่เลข</span
+                        ><button class="modal-close" onclick="closeFreqModal()">
+                            ✕
+                        </button>
+                    </div>
+                    <div class="modal-body" id="freqModalBody"></div>
+                </div>
+            </div>
+            <div
+                id="mergeModal"
+                class="modal-overlay"
+                style="display: none"
+                onclick="if (event.target === this) closeMerge();"
+            >
+                <div class="modal">
+                    <div class="modal-head">
+                        <span class="modal-title">⊕ รวมข้อมูลจากหลายคน</span
+                        ><button class="modal-close" onclick="closeMerge()">
+                            ✕
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <p
+                            style="
+                                font-size: 13px;
+                                color: var(--text2);
+                                margin-bottom: 12px;
+                            "
+                        >
+                            วางข้อมูลเพิ่มเติมที่นี่ แล้วกด "รวม"
+                        </p>
+                        <textarea
+                            class="merge-textarea"
+                            id="mergeInp"
+                            placeholder="วางข้อมูลชุดที่ 2, 3, ..."
+                        ></textarea>
+                        <div class="field-row" style="margin-top: 10px">
+                            <span class="field-label">👤 ชื่อ</span>
+                            <input
+                                class="combo-input"
+                                id="mergeNameInp"
+                                placeholder="ชื่อเจ้าของข้อมูลชุดนี้"
+                            />
+                        </div>
+                        <div class="btn-row" style="margin-top: 10px">
+                            <button class="btn btn-primary" onclick="doMerge()">
+                                ⊕ รวมข้อมูล
+                            </button>
+                            <button class="btn" onclick="closeMerge()">
+                                ยกเลิก
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="toast" id="toast"></div>
+
+        <script>
+            const PCT_OPTIONS = ["", "2", "10", "15", "20"];
+
+            // ==================== RUNNER DATA ====================
+            const DEFAULT_RUNNERS = [
+                "โก๊ะ",
+                "จ้อน",
+                "โอ๋",
+                "ศักดิ์",
+                "เอ ลำลูกกา",
+                "เคิ่ล",
+                "อุ๋ย",
+                "เฮง",
+                "น้าวัตร",
+            ];
+            let runnerData = loadRunnerData();
+
+            function loadRunnerData() {
+                const s = localStorage.getItem("lp_runners");
+                if (s) {
+                    try {
+                        return JSON.parse(s);
+                    } catch (e) {}
+                }
+                return DEFAULT_RUNNERS.map((name, i) => ({
+                    id: i + 1,
+                    name,
+                    r1: "",
+                    r2: "",
+                    r3: "",
+                    r4: "",
+                    pct: "",
+                }));
+            }
+            function saveRunnerData() {
+                localStorage.setItem("lp_runners", JSON.stringify(runnerData));
+            }
+            function getRunnerNames() {
+                return runnerData.map((r) => r.name);
+            }
+
+            // ==================== COMBO ====================
+            function comboFilter() {
+                const q = document
+                    .getElementById("nameInp")
+                    .value.toLowerCase();
+                const names = getRunnerNames();
+                renderComboOpts(
+                    q
+                        ? names.filter((n) => n.toLowerCase().includes(q))
+                        : names,
+                );
+                document.getElementById("nameDropdown").classList.add("open");
+            }
+            function renderComboOpts(names) {
+                const dd = document.getElementById("nameDropdown");
+                if (!names.length) {
+                    dd.innerHTML =
+                        '<div class="combo-opt" style="color:var(--text3);cursor:default">ไม่พบชื่อ</div>';
+                    return;
+                }
+                dd.innerHTML = names
+                    .map(
+                        (n) =>
+                            `<div class="combo-opt" onmousedown="pickCombo('${n.replace(/'/g, "\\'")}')">${n}</div>`,
+                    )
+                    .join("");
+            }
+            function comboOpen() {
+                const q = document
+                    .getElementById("nameInp")
+                    .value.toLowerCase();
+                const names = getRunnerNames();
+                renderComboOpts(
+                    q
+                        ? names.filter((n) => n.toLowerCase().includes(q))
+                        : names,
+                );
+                document.getElementById("nameDropdown").classList.add("open");
+            }
+            function comboClose() {
+                document
+                    .getElementById("nameDropdown")
+                    .classList.remove("open");
+            }
+            function pickCombo(val) {
+                document.getElementById("nameInp").value = val;
+                comboClose();
+            }
+            function comboKey(e) {
+                const dd = document.getElementById("nameDropdown");
+                const opts = dd.querySelectorAll(".combo-opt");
+                const focused = dd.querySelector(".combo-opt.focused");
+                let idx = [...opts].indexOf(focused);
+                if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    idx = idx < opts.length - 1 ? idx + 1 : 0;
+                    opts.forEach((o) => o.classList.remove("focused"));
+                    if (opts[idx]) opts[idx].classList.add("focused");
+                } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    idx = idx > 0 ? idx - 1 : opts.length - 1;
+                    opts.forEach((o) => o.classList.remove("focused"));
+                    if (opts[idx]) opts[idx].classList.add("focused");
+                } else if (e.key === "Enter") {
+                    const f = dd.querySelector(".combo-opt.focused");
+                    if (f && dd.classList.contains("open")) {
+                        pickCombo(f.textContent);
+                        e.preventDefault();
+                    }
+                } else if (e.key === "Escape") {
+                    comboClose();
+                }
+            }
+
+            // ==================== ROUND ====================
+            let selectedRound = 1;
+            function selectRound(r, el) {
+                selectedRound = r;
+                document
+                    .querySelectorAll(".round-btn")
+                    .forEach((b) => b.classList.remove("active"));
+                el.classList.add("active");
+            }
+
+            // ==================== PARSER ====================
+            const SAMPLE = `20:13 พี่เคิ่ล 22-25-28=100
+20:13 พี่เคิ่ล 11. -   18. -  19. -  35. =  420
+20:15 พี่เคิ่ล 7--11--13--18--19--21=2000
+7.37.51+500
+18.31.35+300
+19.24.41+300
+7.18.19+300
+51.35.41+300
+20:51 พี่เคิ่ล 20-22-23-27-29=50
+20:52 พี่เคิ่ล 12-14-17-9-20=50
+21:18 พี่เคิ่ล 7-13-35-37-47-49=500
+7-11-13-35-37-47=500
+14-19-23-29= กา 4 คู่ 100`;
+
+            let allResults = [],
+                currentTab = "list",
+                sortAsc = false,
+                activeFilter = "all",
+                highlightNum = null;
+            let history = JSON.parse(
+                localStorage.getItem("lp_history") || "[]",
+            );
+
+            function findRowDups(nums) {
+                const s = {};
+                const d = new Set();
+                nums.forEach((n) => {
+                    if (s[n]) d.add(n);
+                    s[n] = true;
+                });
+                return d;
+            }
+            function parseLine(line, rawLine, overrideSender) {
+                let s = line.trim();
+                if (!s) return null;
+                let senderName = overrideSender || null;
+                if (!senderName) {
+                    const nm = rawLine.match(/[\u0E00-\u0E7F]{2,}/g);
+                    senderName = nm ? nm[0] : null;
+                }
+                s = s
+                    .replace(/^\d{1,2}:\d{2}/, "")
+                    .replace(/\d+\s*คู่/g, "")
+                    .replace(/[\u0E00-\u0E7F]+/g, "")
+                    .replace(/[a-zA-Z]+/g, "");
+                const nums = s.match(/\d+/g);
+                if (!nums || nums.length < 2) return null;
+                const amount = parseInt(nums[nums.length - 1]);
+                const mainNums = nums.slice(0, -1);
+                return {
+                    nums: mainNums,
+                    amount,
+                    sender: senderName,
+                    display: mainNums.join(".") + "+" + amount,
+                };
+            }
+            function parseRaw(raw, overrideSender) {
+                const lines = raw.split("\n");
+                const results = [];
+                let lastSender = overrideSender || null;
+                for (const line of lines) {
+                    if (!line.trim()) continue;
+                    const r = parseLine(line, line, overrideSender);
+                    if (r) {
+                        if (!overrideSender) {
+                            if (r.sender) lastSender = r.sender;
+                            else r.sender = lastSender;
+                        }
+                        results.push(r);
+                    }
+                }
+                return results;
+            }
+            function parse() {
+                const raw = document.getElementById("inp").value;
+                const name = document.getElementById("nameInp").value.trim();
+                allResults = parseRaw(raw, name || null);
+                updateStats();
+                renderResults();
+                renderHeatmap();
+                if (allResults.length > 0) {
+                    saveHistory(raw, allResults, name);
+                    syncToRunner(name, selectedRound, allResults);
+                }
+            }
+            function syncToRunner(name, round, results) {
+                if (!name) {
+                    document.getElementById("syncStatus").innerHTML = "";
+                    return;
+                }
+                const newTotal = results.reduce((a, b) => a + b.amount, 0);
+                const runner = runnerData.find((r) => r.name === name);
+                if (!runner) {
+                    document.getElementById("syncStatus").innerHTML =
+                        `<span style="font-size:12px;color:var(--amber)">⚠ ไม่พบ "${name}" ในตารางสายวิ่ง</span>`;
+                    return;
+                }
+                const field = "r" + round;
+                const existing = parseFloat(runner[field]) || 0;
+                const combined = existing + newTotal;
+                runner[field] = String(combined);
+                saveRunnerData();
+                renderRunnerTable();
+                highlightSyncedCell(runner.id, round);
+                const isAdded = existing > 0;
+                const badge = isAdded
+                    ? `<span class="sync-badge added">＋ ${name} รอบ ${round} : ${existing.toLocaleString()} + ${newTotal.toLocaleString()} = ${combined.toLocaleString()}</span>`
+                    : `<span class="sync-badge">✓ ${name} รอบ ${round} = ${combined.toLocaleString()}</span>`;
+                document.getElementById("syncStatus").innerHTML = badge;
+                clearTimeout(window._syncTimer);
+                window._syncTimer = setTimeout(() => {
+                    const el = document.getElementById("syncStatus");
+                    if (el) el.innerHTML = "";
+                }, 5000);
+            }
+            function highlightSyncedCell(runnerId, round) {
+                const idx = runnerData.findIndex((r) => r.id === runnerId);
+                if (idx < 0) return;
+                const rows = document.getElementById("runnerBody").rows;
+                if (!rows[idx]) return;
+                const inp = rows[idx].cells[round + 1]?.querySelector("input");
+                if (inp) {
+                    inp.classList.remove("synced");
+                    void inp.offsetWidth;
+                    inp.classList.add("synced");
+                    setTimeout(() => inp.classList.remove("synced"), 3000);
+                }
+            }
+            function doMerge() {
+                const raw = document.getElementById("mergeInp").value;
+                const name = document
+                    .getElementById("mergeNameInp")
+                    .value.trim();
+                if (!raw.trim()) {
+                    toast("ไม่มีข้อมูล");
+                    return;
+                }
+                const newItems = parseRaw(raw, name || null);
+                allResults = [...allResults, ...newItems];
+                updateStats();
+                renderResults();
+                renderHeatmap();
+                document.getElementById("mergeInp").value = "";
+                document.getElementById("mergeNameInp").value = "";
+                closeMerge();
+                toast(`เพิ่ม ${newItems.length} รายการแล้ว ✓`);
+                saveHistory(
+                    document.getElementById("inp").value,
+                    allResults,
+                    document.getElementById("nameInp").value.trim(),
+                );
+            }
+            function getFreqMap() {
+                const f = {};
+                allResults.forEach((r) =>
+                    r.nums.forEach((n) => {
+                        f[n] = (f[n] || 0) + 1;
+                    }),
+                );
+                return f;
+            }
+            function renderHeatmap() {
+                const el = document.getElementById("heatmapBody");
+                if (!allResults.length) {
+                    el.innerHTML =
+                        '<div class="empty" style="padding:20px"><div class="icon" style="font-size:24px">📊</div>แปลงข้อมูลก่อน</div>';
+                    return;
+                }
+                const freq = getFreqMap();
+                const maxF = Math.max(...Object.values(freq), 1);
+                let h = '<div class="heatmap-grid">';
+                for (let i = 1; i <= 60; i++) {
+                    const n = String(i);
+                    const f = freq[n] || 0;
+                    const l = f === 0 ? 0 : Math.ceil((f / maxF) * 5);
+                    h += `<div class="hm-cell hm-${l}" title="${n}: ${f}ครั้ง" onclick="clickHeatNum('${n}')">${n}</div>`;
+                }
+                h += '</div><div class="hm-label">คลิกเลขเพื่อ highlight</div>';
+                el.innerHTML = h;
+            }
+            function clickHeatNum(n) {
+                highlightNum = highlightNum === n ? null : n;
+                document.getElementById("searchInp").value = highlightNum || "";
+                renderResults();
+            }
+            function openFreqModal() {
+                if (!allResults.length) {
+                    toast("ไม่มีข้อมูล");
+                    return;
+                }
+                const freq = getFreqMap();
+                const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
+                const maxF = sorted[0] ? sorted[0][1] : 1;
+                let h =
+                    '<table class="freq-table"><thead><tr><th>เลข</th><th>ครั้ง</th><th>ความถี่</th></tr></thead><tbody>';
+                sorted.forEach(([n, f]) => {
+                    h += `<tr><td class="freq-num">${n}</td><td class="freq-count">${f}</td><td><div class="freq-bar" style="width:${Math.round((f / maxF) * 100)}%"></div></td></tr>`;
+                });
+                h += "</tbody></table>";
+                document.getElementById("freqModalBody").innerHTML = h;
+                document.getElementById("freqModal").style.display = "flex";
+            }
+            function closeFreqModal() {
+                document.getElementById("freqModal").style.display = "none";
+            }
+            function openMerge() {
+                document.getElementById("mergeModal").style.display = "flex";
+            }
+            function closeMerge() {
+                document.getElementById("mergeModal").style.display = "none";
+            }
+            function countRowDupsTotal() {
+                let t = 0;
+                allResults.forEach((r) => {
+                    if (findRowDups(r.nums).size > 0) t++;
+                });
+                return t;
+            }
+            function getMaxAmount() {
+                return allResults.reduce((a, b) => Math.max(a, b.amount), 0);
+            }
+            function updateStats() {
+                const g = [
+                    ...new Set(allResults.map((r) => r.sender).filter(Boolean)),
+                ];
+                const total = allResults.reduce((a, b) => a + b.amount, 0);
+                document.getElementById("s-count").textContent =
+                    allResults.length;
+                document.getElementById("s-total").textContent =
+                    total.toLocaleString();
+                document.getElementById("s-groups").textContent =
+                    g.length || "—";
+                document.getElementById("s-dups").textContent =
+                    countRowDupsTotal() || "0";
+                document.getElementById("dupAlert").style.display =
+                    countRowDupsTotal() > 0 ? "flex" : "none";
+            }
+            function setFilter(f, el) {
+                activeFilter = f;
+                document
+                    .querySelectorAll(".chip")
+                    .forEach((c) => c.classList.remove("active"));
+                el.classList.add("active");
+                renderResults();
+            }
+            function applyFilter(results) {
+                const m = getMaxAmount();
+                if (activeFilter === "dup")
+                    return results.filter((r) => findRowDups(r.nums).size > 0);
+                if (activeFilter === "high")
+                    return results.filter((r) => r.amount >= m * 0.5);
+                if (activeFilter === "3up")
+                    return results.filter((r) => r.nums.length >= 3);
+                return results;
+            }
+            function renderResults() {
+                const c = document.getElementById("results");
+                const q = document.getElementById("searchInp").value.trim();
+                document.getElementById("filterRow").style.display =
+                    currentTab === "summary" ? "none" : "flex";
+                let f = applyFilter(
+                    allResults.map((r, i) => ({ ...r, _idx: i })),
+                );
+                if (q) f = f.filter((r) => r.nums.some((n) => n.includes(q)));
+                if (sortAsc) f = [...f].sort((a, b) => a.amount - b.amount);
+                if (currentTab === "summary") {
+                    renderSummary(c);
+                    return;
+                }
+                if (currentTab === "list") {
+                    if (!f.length) {
+                        c.innerHTML =
+                            '<div class="empty"><div class="icon">🔍</div>ไม่พบรายการ</div>';
+                        return;
+                    }
+                    c.innerHTML =
+                        '<div class="result-list">' +
+                        f
+                            .map((r, i) => {
+                                const rd = findRowDups(r.nums);
+                                const hd = rd.size > 0;
+                                const nb = r.nums
+                                    .map((n) => {
+                                        let cl = "num-badge";
+                                        if (rd.has(n)) cl += " dup-num";
+                                        if (highlightNum === n)
+                                            cl += " highlight";
+                                        return `<span class="${cl}" onclick="clickNum('${n}')">${n}</span>`;
+                                    })
+                                    .join("");
+                                return `<div class="row-item${hd ? " dup" : ""}"><span class="row-idx">${i + 1}</span><div class="badge-nums">${nb}</div>${r.sender ? `<span class="row-name" title="${r.sender}">${r.sender}</span>` : ""}<span class="count-badge">${r.nums.length}ตัว</span>${hd ? '<span class="dup-warn" style="font-size:10px;">⚠</span>' : ""}<span class="amt-badge">+${r.amount.toLocaleString()}</span><button class="del-btn" onclick="deleteItem(${r._idx})">✕</button></div>`;
+                            })
+                            .join("") +
+                        "</div>";
+                } else {
+                    const groups = {};
+                    let src = applyFilter(
+                        allResults.map((r, i) => ({ ...r, _idx: i })),
+                    );
+                    if (q)
+                        src = src.filter((r) =>
+                            r.nums.some((n) => n.includes(q)),
+                        );
+                    src.forEach((r) => {
+                        const k = r.sender || "(ไม่ระบุชื่อ)";
+                        if (!groups[k]) groups[k] = [];
+                        groups[k].push(r);
+                    });
+                    if (!Object.keys(groups).length) {
+                        c.innerHTML =
+                            '<div class="empty"><div class="icon">👥</div>ไม่พบกลุ่ม</div>';
+                        return;
+                    }
+                    c.innerHTML = Object.entries(groups)
+                        .map(([name, items]) => {
+                            const t = items.reduce((a, b) => a + b.amount, 0);
+                            return `<div class="group-section"><div class="group-header"><div class="group-name">👤 ${name} <span class="group-badge">${items.length} รายการ</span></div><div class="group-total">฿${t.toLocaleString()}</div></div><div class="result-list">${items
+                                .map((r, i) => {
+                                    const rd = findRowDups(r.nums);
+                                    const hd = rd.size > 0;
+                                    const nb = r.nums
+                                        .map((n) => {
+                                            let cl = "num-badge";
+                                            if (rd.has(n)) cl += " dup-num";
+                                            if (highlightNum === n)
+                                                cl += " highlight";
+                                            return `<span class="${cl}" onclick="clickNum('${n}')">${n}</span>`;
+                                        })
+                                        .join("");
+                                    return `<div class="row-item${hd ? " dup" : ""}"><span class="row-idx">${i + 1}</span><div class="badge-nums">${nb}</div><span class="count-badge">${r.nums.length}ตัว</span>${hd ? '<span class="dup-warn" style="font-size:10px;">⚠</span>' : ""}<span class="amt-badge">+${r.amount.toLocaleString()}</span><button class="del-btn" onclick="deleteItem(${allResults.indexOf(r)})">✕</button></div>`;
+                                })
+                                .join("")}</div></div>`;
+                        })
+                        .join("");
+                }
+            }
+            function renderSummary(container) {
+                if (!allResults.length) {
+                    container.innerHTML =
+                        '<div class="empty"><div class="icon">📋</div>ยังไม่มีข้อมูล</div>';
+                    return;
+                }
+                const total = allResults.reduce((a, b) => a + b.amount, 0);
+                const groups = {};
+                allResults.forEach((r) => {
+                    const k = r.sender || "(ไม่ระบุชื่อ)";
+                    if (!groups[k]) groups[k] = { count: 0, total: 0 };
+                    groups[k].count++;
+                    groups[k].total += r.amount;
+                });
+                const freq = getFreqMap();
+                const topNums = Object.entries(freq)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 5);
+                const avg = Math.round(total / allResults.length);
+                container.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px"><div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px"><div style="font-size:11px;color:var(--text3);margin-bottom:4px">ค่าเฉลี่ยต่อรายการ</div><div style="font-size:20px;font-weight:600;font-family:var(--mono);color:var(--amber)">฿${avg.toLocaleString()}</div></div><div style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px"><div style="font-size:11px;color:var(--text3);margin-bottom:4px">row มีเลขซ้ำ</div><div style="font-size:20px;font-weight:600;font-family:var(--mono);color:var(--red)">${countRowDupsTotal()} row</div></div></div><div style="font-size:12px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px">เลขยอดนิยม Top 5</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">${topNums.map(([n, f]) => `<div style="background:var(--bg3);border-radius:var(--radius-sm);padding:8px 14px;text-align:center"><div style="font-size:18px;font-weight:600;font-family:var(--mono);color:var(--accent)">${n}</div><div style="font-size:10px;color:var(--text3)">${f}ครั้ง</div></div>`).join("")}</div><div style="font-size:12px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px">ยอดแยกตามกลุ่ม</div>${Object.entries(
+                    groups,
+                )
+                    .map(
+                        ([n, g]) =>
+                            `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:var(--radius-sm);margin-bottom:6px"><div><div style="font-size:13px;font-weight:500">👤 ${n}</div><div style="font-size:11px;color:var(--text3)">${g.count} รายการ</div></div><div style="font-family:var(--mono);color:var(--green);font-weight:500">฿${g.total.toLocaleString()}</div></div>`,
+                    )
+                    .join("")}`;
+            }
+            function clickNum(n) {
+                highlightNum = highlightNum === n ? null : n;
+                document.getElementById("searchInp").value = highlightNum || "";
+                renderResults();
+            }
+            function deleteItem(idx) {
+                allResults.splice(idx, 1);
+                updateStats();
+                renderResults();
+                renderHeatmap();
+                toast("ลบรายการแล้ว");
+            }
+            function sortBy() {
+                sortAsc = !sortAsc;
+                renderResults();
+            }
+            function switchTab(tab, el) {
+                currentTab = tab;
+                document
+                    .querySelectorAll(".tab")
+                    .forEach((t) => t.classList.remove("active"));
+                el.classList.add("active");
+                renderResults();
+            }
+            function copyAll() {
+                if (!allResults.length) {
+                    toast("ไม่มีข้อมูล");
+                    return;
+                }
+                navigator.clipboard
+                    .writeText(allResults.map((r) => r.display).join("\n"))
+                    .then(() => toast("คัดลอกแล้ว ✓"));
+            }
+            function downloadTxt() {
+                if (!allResults.length) {
+                    toast("ไม่มีข้อมูล");
+                    return;
+                }
+                const total = allResults.reduce((a, b) => a + b.amount, 0);
+                const name = document.getElementById("nameInp").value.trim();
+                const lines = allResults.map(
+                    (r, i) => `${i + 1}. ${r.display}`,
+                );
+                if (name)
+                    lines.unshift(`ชื่อ: ${name} | รอบ: ${selectedRound}`, "");
+                lines.push(
+                    "",
+                    `รวม ${allResults.length} รายการ`,
+                    `ยอดรวม ฿${total.toLocaleString()}`,
+                );
+                const blob = new Blob([lines.join("\n")], {
+                    type: "text/plain;charset=utf-8",
+                });
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = `lottery_${new Date().toLocaleDateString("th-TH").replace(/\//g, "-")}.txt`;
+                a.click();
+                toast("บันทึกไฟล์แล้ว ✓");
+            }
+            function clearAll() {
+                document.getElementById("inp").value = "";
+                allResults = [];
+                highlightNum = null;
+                document.getElementById("results").innerHTML =
+                    '<div class="empty"><div class="icon">🎲</div>วางข้อมูลแล้วกด แปลงข้อมูล</div>';
+                ["s-count", "s-total", "s-groups", "s-dups"].forEach(
+                    (id) => (document.getElementById(id).textContent = "—"),
+                );
+                document.getElementById("dupAlert").style.display = "none";
+                document.getElementById("searchInp").value = "";
+                document.getElementById("syncStatus").innerHTML = "";
+                renderHeatmap();
+                updateCharCount();
+            }
+            function loadSample() {
+                document.getElementById("inp").value = SAMPLE;
+                updateCharCount();
+                parse();
+            }
+            function updateCharCount() {
+                document.getElementById("charCount").textContent = `${
+                    document
+                        .getElementById("inp")
+                        .value.split("\n")
+                        .filter((l) => l.trim()).length
+                } บรรทัด`;
+            }
+            function saveHistory(raw, results, name) {
+                const total = results.reduce((a, b) => a + b.amount, 0);
+                const e = {
+                    time: new Date().toLocaleTimeString("th-TH", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                    }),
+                    date: new Date().toLocaleDateString("th-TH"),
+                    raw,
+                    count: results.length,
+                    total,
+                    name: name || "",
+                    round: selectedRound,
+                };
+                history.unshift(e);
+                if (history.length > 10) history = history.slice(0, 10);
+                localStorage.setItem("lp_history", JSON.stringify(history));
+                renderHistory();
+            }
+            function renderHistory() {
+                const el = document.getElementById("histBody");
+                if (!history.length) {
+                    el.innerHTML =
+                        '<div class="empty"><div class="icon">📂</div>ยังไม่มีประวัติ</div>';
+                    return;
+                }
+                el.innerHTML = history
+                    .map(
+                        (h, i) =>
+                            `<div class="hist-item" onclick="loadFromHistory(${i})"><div>${h.name ? `<div class="hist-name">👤 ${h.name}${h.round ? " · รอบ " + h.round : ""}</div>` : ""}<div class="hist-meta">${h.count} รายการ · ฿${h.total.toLocaleString()}</div><div class="hist-time">${h.date} ${h.time}</div></div><span style="color:var(--text3);font-size:12px;">โหลด →</span></div>`,
+                    )
+                    .join("");
+            }
+            function loadFromHistory(idx) {
+                document.getElementById("inp").value = history[idx].raw;
+                if (history[idx].name)
+                    document.getElementById("nameInp").value =
+                        history[idx].name;
+                if (history[idx].round) {
+                    selectedRound = history[idx].round;
+                    document
+                        .querySelectorAll(".round-btn")
+                        .forEach((b) =>
+                            b.classList.toggle(
+                                "active",
+                                parseInt(b.dataset.round) === selectedRound,
+                            ),
+                        );
+                }
+                updateCharCount();
+                parse();
+                toast("โหลดประวัติแล้ว ✓");
+            }
+            function clearHistory() {
+                history = [];
+                localStorage.removeItem("lp_history");
+                renderHistory();
+                toast("ล้างประวัติแล้ว");
+            }
+
+            // ==================== RUNNER TABLE ====================
+            function calcRow(r) {
+                const r1 = parseFloat(r.r1) || 0,
+                    r2 = parseFloat(r.r2) || 0,
+                    r3 = parseFloat(r.r3) || 0,
+                    r4 = parseFloat(r.r4) || 0;
+                const pct = parseFloat(r.pct) || 0,
+                    sum = r1 + r2 + r3 + r4;
+                const formula = sum === 0 ? "" : sum - sum * (pct / 100);
+                const mround =
+                    formula === "" ? "" : Math.round(formula / 5) * 5;
+                const convert =
+                    sum === 0 ? "" : "ช." + sum + "-" + pct + "%=" + mround;
+                return { sum, formula, mround, convert };
+            }
+            function updateRunnerSummary() {
+                let ts = 0,
+                    ta = 0;
+                runnerData.forEach((r) => {
+                    const c = calcRow(r);
+                    ts += c.sum;
+                    if (c.mround !== "") ta += c.mround;
+                });
+                document.getElementById("rt-total").textContent =
+                    ts > 0 ? ts.toLocaleString() : "—";
+                document.getElementById("rt-after").textContent =
+                    ta > 0 ? ta.toLocaleString() : "—";
+                document.getElementById("rt-count").textContent =
+                    runnerData.length;
+            }
+
+            function pctSelectHTML(runnerId, currentPct) {
+                const opts = PCT_OPTIONS.map(
+                    (v) =>
+                        `<option value="${v}"${String(currentPct) === String(v) ? "selected" : ""}>${v === "" ? "— %" : v + "%"}</option>`,
+                ).join("");
+                return `<select class="rt-pct-select" onchange="updateRunner(${runnerId},'pct',this.value)">${opts}</select>`;
+            }
+
+            function renderRunnerTable() {
+                document.getElementById("runnerBody").innerHTML = runnerData
+                    .map((r, idx) => {
+                        const c = calcRow(r);
+                        return `<tr>
+<td class="center"><span class="rt-idx">${idx + 1}</span></td>
+<td><span class="rt-name">${esc(r.name)}</span></td>
+<td class="center"><input class="rt-num-input" type="number" min="0" value="${r.r1}" placeholder="0" oninput="updateRunner(${r.id},'r1',this.value)"/></td>
+<td class="center"><input class="rt-num-input" type="number" min="0" value="${r.r2}" placeholder="0" oninput="updateRunner(${r.id},'r2',this.value)"/></td>
+<td class="center"><input class="rt-num-input" type="number" min="0" value="${r.r3}" placeholder="0" oninput="updateRunner(${r.id},'r3',this.value)"/></td>
+<td class="center"><input class="rt-num-input" type="number" min="0" value="${r.r4}" placeholder="0" oninput="updateRunner(${r.id},'r4',this.value)"/></td>
+<td class="center">${pctSelectHTML(r.id, r.pct)}</td>
+<td class="center"><span class="rt-calc rt-sum">${c.sum > 0 ? c.sum.toLocaleString() : ""}</span></td>
+<td class="center"><span class="rt-calc rt-formula">${c.formula !== "" ? c.formula.toFixed(2) : ""}</span></td>
+<td class="center"><span class="rt-calc rt-mround">${c.mround !== "" ? c.mround : ""}</span></td>
+<td>
+  <div class="convert-cell">
+    <span class="rt-convert" id="cv-${r.id}">${esc(c.convert)}</span>
+    ${c.convert ? `<button class="copy-row-btn" id="cpbtn-${r.id}" onclick="copyConvertRow(${r.id})">⎘ copy</button>` : ""}
+  </div>
+</td>
+<td class="center"><button class="rt-del-btn" onclick="deleteRunner(${r.id})">✕</button></td>
+</tr>`;
+                    })
+                    .join("");
+                updateRunnerSummary();
+            }
+
+            function copyConvertRow(id) {
+                const el = document.getElementById("cv-" + id);
+                const btn = document.getElementById("cpbtn-" + id);
+                if (!el || !el.textContent) return;
+                navigator.clipboard.writeText(el.textContent).then(() => {
+                    if (btn) {
+                        btn.textContent = "✓ copied";
+                        btn.classList.add("copied");
+                        setTimeout(() => {
+                            btn.textContent = "⎘ copy";
+                            btn.classList.remove("copied");
+                        }, 2000);
+                    }
+                });
+            }
+
+            function esc(s) {
+                if (!s) return "";
+                return String(s)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+            }
+            function updateRunner(id, field, val) {
+                const r = runnerData.find((x) => x.id === id);
+                if (r) {
+                    r[field] = val;
+                    saveRunnerData();
+                    refreshRunnerCalcCells(id);
+                }
+            }
+            function refreshRunnerCalcCells(id) {
+                const idx = runnerData.findIndex((x) => x.id === id);
+                if (idx < 0) return;
+                const c = calcRow(runnerData[idx]);
+                const rows = document.getElementById("runnerBody").rows;
+                if (!rows[idx]) return;
+                const cells = rows[idx].cells;
+                cells[7].innerHTML = `<span class="rt-calc rt-sum">${c.sum > 0 ? c.sum.toLocaleString() : ""}</span>`;
+                cells[8].innerHTML = `<span class="rt-calc rt-formula">${c.formula !== "" ? c.formula.toFixed(2) : ""}</span>`;
+                cells[9].innerHTML = `<span class="rt-calc rt-mround">${c.mround !== "" ? c.mround : ""}</span>`;
+                cells[10].innerHTML = `<div class="convert-cell"><span class="rt-convert" id="cv-${id}">${esc(c.convert)}</span>${c.convert ? `<button class="copy-row-btn" id="cpbtn-${id}" onclick="copyConvertRow(${id})">⎘ copy</button>` : ""}</div>`;
+                updateRunnerSummary();
+            }
+            function addRunner() {
+                const inp = document.getElementById("rtAddName");
+                const name = inp.value.trim();
+                if (!name) {
+                    toast("กรุณาใส่ชื่อสายวิ่ง");
+                    return;
+                }
+                const newId =
+                    runnerData.length > 0
+                        ? Math.max(...runnerData.map((r) => r.id)) + 1
+                        : 1;
+                runnerData.push({
+                    id: newId,
+                    name,
+                    r1: "",
+                    r2: "",
+                    r3: "",
+                    r4: "",
+                    pct: "",
+                });
+                inp.value = "";
+                saveRunnerData();
+                renderRunnerTable();
+                toast(`เพิ่ม "${name}" แล้ว`);
+            }
+            function deleteRunner(id) {
+                runnerData = runnerData.filter((r) => r.id !== id);
+                saveRunnerData();
+                renderRunnerTable();
+                toast("ลบสายวิ่งแล้ว");
+            }
+
+            // ★ ล้างแค่ r1-r4 เก็บ pct ไว้
+            function clearRunnerData() {
+                if (!confirm("ล้างข้อมูลรอบ 1-4 ทั้งหมด?\n(ค่า % จะยังคงอยู่)"))
+                    return;
+                runnerData = runnerData.map((r) => ({
+                    ...r,
+                    r1: "",
+                    r2: "",
+                    r3: "",
+                    r4: "",
+                }));
+                saveRunnerData();
+                renderRunnerTable();
+                toast("ล้างข้อมูลแล้ว (% ยังคงอยู่)");
+            }
+
+            function copyRunnerTable() {
+                const hdr =
+                    "สายวิ่ง\tรอบ1\tรอบ2\tรอบ3\tรอบ4\t%\tรวม\tสูตร\tลด%\tConvert";
+                const rows = runnerData.map((r) => {
+                    const c = calcRow(r);
+                    return [
+                        r.name,
+                        r.r1 || 0,
+                        r.r2 || 0,
+                        r.r3 || 0,
+                        r.r4 || 0,
+                        r.pct || 0,
+                        c.sum,
+                        c.formula !== "" ? c.formula.toFixed(2) : "",
+                        c.mround !== "" ? c.mround : "",
+                        c.convert,
+                    ].join("\t");
+                });
+                navigator.clipboard
+                    .writeText([hdr, ...rows].join("\n"))
+                    .then(() => toast("คัดลอกตารางแล้ว ✓"));
+            }
+            function copyConvertColumn() {
+                const lines = runnerData
+                    .map((r) => {
+                        const c = calcRow(r);
+                        return c.convert || "";
+                    })
+                    .filter(Boolean);
+                if (!lines.length) {
+                    toast("ยังไม่มีข้อมูล Convert");
+                    return;
+                }
+                navigator.clipboard
+                    .writeText(lines.join("\n"))
+                    .then(() => toast("คัดลอก Convert ทั้งหมดแล้ว ✓"));
+            }
+            function switchTopTab(page, el) {
+                document
+                    .querySelectorAll(".top-tab")
+                    .forEach((t) => t.classList.remove("active"));
+                document
+                    .querySelectorAll(".top-page")
+                    .forEach((p) => p.classList.remove("active"));
+                el.classList.add("active");
+                document.getElementById("page-" + page).classList.add("active");
+            }
+            let isDark = true;
+            document
+                .getElementById("themeBtn")
+                .addEventListener("click", () => {
+                    isDark = !isDark;
+                    document.documentElement.setAttribute(
+                        "data-theme",
+                        isDark ? "" : "light",
+                    );
+                    document.getElementById("themeBtn").textContent = isDark
+                        ? "🌙"
+                        : "☀️";
+                });
+            function toast(msg) {
+                const el = document.getElementById("toast");
+                el.textContent = msg;
+                el.classList.add("show");
+                clearTimeout(el._t);
+                el._t = setTimeout(() => el.classList.remove("show"), 2500);
+            }
+            renderHistory();
+            updateCharCount();
+            renderRunnerTable();
+        </script>
+    </body>
+</html>
